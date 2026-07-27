@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fantasy League Host Setup Checklist</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg:#0b1020;
+    --panel:#131228;
+    --panel-2:#191835;
+    --accent:#ff6ec7;
+    --accent-dim:#8a3d6d;
+    --teal:#4fd1c5;
+    --text:#f2f1f8;
+    --muted:#9a95b5;
+    --border:rgba(255,255,255,0.08);
+    --code-bg:#0a0918;
+  }
+
+  /* rainbow assignment, one hue per step, in document order */
+  main > .step:nth-of-type(1){ --c:#ff5c72; --c-rgb:255,92,114; }
+  main > .step:nth-of-type(2){ --c:#ff9f43; --c-rgb:255,159,67; }
+  main > .step:nth-of-type(3){ --c:#ffd93d; --c-rgb:255,217,61; }
+  main > .step:nth-of-type(4){ --c:#4ade80; --c-rgb:74,222,128; }
+  main > .step:nth-of-type(5){ --c:#4f9dff; --c-rgb:79,157,255; }
+  main > .step:nth-of-type(6){ --c:#a78bfa; --c-rgb:167,139,250; }
+  main > .step:nth-of-type(7){ --c:#f472b6; --c-rgb:244,114,182; }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 550px at 10% -10%, rgba(255,92,114,0.12), transparent 60%),
+      radial-gradient(900px 500px at 90% 0%, rgba(79,157,255,0.10), transparent 55%),
+      radial-gradient(800px 500px at 50% 30%, rgba(167,139,250,0.06), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    padding-bottom:80px;
+  }
+
+  a{color:var(--teal);}
+
+  .marquee{
+    background:
+      radial-gradient(700px 300px at 20% 0%, rgba(255,92,114,0.12), transparent 65%),
+      radial-gradient(700px 300px at 80% 0%, rgba(79,157,255,0.12), transparent 65%),
+      linear-gradient(180deg, #14132c, #0b1020);
+    padding:56px 24px 40px;
+    text-align:center;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:12px;
+    background:linear-gradient(90deg,#ff5c72,#ff9f43,#4f9dff,#a78bfa);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    font-size:clamp(32px, 6vw, 56px);
+    margin:0 0 10px;
+    background:linear-gradient(90deg,#ff5c72,#ff9f43,#ffd93d,#4ade80,#4f9dff,#a78bfa,#f472b6);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .marquee p.sub{
+    color:var(--muted);
+    max-width:620px;
+    margin:0 auto;
+    font-size:15px;
+  }
+
+  .note{
+    max-width:860px;
+    margin:28px auto 0;
+    padding:16px 20px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-size:14px;
+    color:var(--text);
+    text-align:left;
+  }
+  .note strong{color:var(--accent);}
+
+  main{
+    max-width:860px;
+    margin:0 auto;
+    padding:48px 24px 0;
+  }
+
+  .step{
+    position:relative;
+    display:grid;
+    grid-template-columns:88px 1fr;
+    gap:24px;
+    padding:28px 24px;
+    margin-bottom:22px;
+    border-radius:14px;
+    background:rgba(var(--c-rgb,255,255,255),0.05);
+    border:1px solid rgba(var(--c-rgb,255,255,255),0.18);
+  }
+
+  .step-num{
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    font-size:52px;
+    line-height:1;
+    color:rgba(var(--c-rgb,255,255,255),0.16);
+    -webkit-text-stroke:1.5px var(--c, var(--accent));
+    text-align:center;
+    padding-top:4px;
+    user-select:none;
+  }
+
+  .step-body h2{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    font-size:22px;
+    margin:2px 0 4px;
+    color:var(--c, var(--accent));
+  }
+  .step-body .step-meta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    margin-bottom:14px;
+    display:block;
+  }
+  .step-body p{margin:0 0 14px; color:#d7dbe0; font-size:15px;}
+  .step-body ol, .step-body ul{margin:0 0 14px; padding-left:22px; color:#d7dbe0; font-size:15px;}
+  .step-body li{margin-bottom:6px;}
+
+  .callout{
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:14px 16px;
+    font-size:14px;
+    margin:14px 0;
+  }
+  .callout.warn{border:1px solid rgba(255,92,114,0.4); background:rgba(255,92,114,0.07);}
+  .callout.info{border:1px solid rgba(79,209,197,0.4); background:rgba(79,209,197,0.07);}
+  .callout strong{color:#ff5c72;}
+  .callout.info strong{color:var(--teal);}
+
+  code.inline{
+    font-family:'JetBrains Mono', monospace;
+    background:var(--code-bg);
+    border:1px solid rgba(var(--c-rgb,154,149,181),0.35);
+    padding:2px 6px;
+    border-radius:4px;
+    font-size:0.88em;
+    color:var(--c, var(--accent));
+  }
+
+  .tmpl{
+    margin:16px 0 6px;
+    border:1px solid rgba(var(--c-rgb,255,255,255),0.25);
+    border-radius:8px;
+    overflow:hidden;
+    background:var(--code-bg);
+  }
+  .tmpl-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 14px;
+    background:rgba(var(--c-rgb,255,255,255),0.06);
+  }
+  .tmpl-head .label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .copy-btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    background:transparent;
+    color:var(--c, var(--accent));
+    border:1px solid rgba(var(--c-rgb,255,255,255),0.5);
+    padding:6px 12px;
+    border-radius:5px;
+    cursor:pointer;
+    transition:background 0.15s ease, color 0.15s ease;
+  }
+  .copy-btn:hover{background:rgba(var(--c-rgb,255,255,255),0.14);}
+  .copy-btn.copied{color:var(--teal); border-color:var(--teal);}
+  .copy-btn:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+
+  pre{
+    margin:0;
+    padding:16px;
+    overflow-x:auto;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    line-height:1.65;
+    color:#d7e2ea;
+    white-space:pre-wrap;
+    word-break:break-word;
+  }
+
+  .channel-tag{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--teal);
+    background:rgba(63,167,150,0.1);
+    border:1px solid rgba(63,167,150,0.3);
+    padding:1px 6px;
+    border-radius:4px;
+    font-size:0.9em;
+  }
+
+  footer{
+    max-width:860px;
+    margin:48px auto 0;
+    padding:0 24px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  @media (max-width:560px){
+    .step{grid-template-columns:52px 1fr; gap:14px;}
+    .step-num{font-size:34px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="marquee">
+  <div class="eyebrow">Discord Ops &middot; Fantasy Leagues</div>
+  <h1>Host Setup Checklist</h1>
+  <p class="sub">Everything you need to stand up a league, gate it with a role, announce it, and run the draft.</p>
+  <div class="note">
+    <strong>Before you start:</strong> This is best done on a desktop computer. Read every instruction and look at all screenshots carefully. Save your questions for <span class="channel-tag">#fantasy-hosts-training</span> &mdash; and ask them only after you've read everything below.
+  </div>
+</div>
+
+<main>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <span class="step-meta">Setup</span>
+      <h2>Determine Your Rules &amp; Announcement</h2>
+      <p>Use the template below so you don't miss anything. A filled-in example is first, followed by a blank version you can copy straight into Discord or Reddit.</p>
+
+      <div class="tmpl">
+        <div class="tmpl-head">
+          <span class="label">Example (filled in)</span>
+          <button class="copy-btn" data-target="tmpl-example">Copy</button>
+        </div>
+        <pre id="tmpl-example">My League | 
+ 👤 **Host**: Christa
+ 🎨 **Theme**: Theme Chaos
+📍 **Location**: Gymlytics
+📜 **League Details**
+
+Each round is a different theme!
+📋 **Draft Rules:**
+**Recommended for beginners?** No
+**Draft Type:** Slow Snake Draft
+**Draft Turn Time Limit:** 14 hours
+**Start Time:** Date
+**Time Zone of Host:** Pacific
+**Trade Rules:** You can trade out long-term injured athletes anytime before Dec. 31 but you must mention it in the chat and update the spreadsheet. After Jan. 1 you can only trade once the Gymlytics trading window opens. The only exception can be made for season-ending (long term) injuries like Achilles or ACL. All trades must be with other athletes in the same theme.
+
+🤸 **Team Format:**
+Gymnasts per Team: 20
+15 up / 15 count
+
+👥 **Max Players:** 11
+✅ **How to Join:**
+ React with 🙂 to this message to join.
+
+💼 As a courtesy to your host and other players: Please only sign up for leagues for which you are personally available to draft for. Please limit your number of drafts in progress to 5 at a time so that other players can participate in fantasy drafting.</pre>
+      </div>
+
+      <div class="tmpl">
+        <div class="tmpl-head">
+          <span class="label">Blank template</span>
+          <button class="copy-btn" data-target="tmpl-blank">Copy</button>
+        </div>
+        <pre id="tmpl-blank">[League Name] | 
+ 👤 **Host**: [Your name]
+ 🎨 **Theme**: [Theme name]
+📍 **Location**: [Platform, e.g. Gymlytics]
+📜 **League Details**
+
+[Short description of the league / format]
+📋 **Draft Rules:**
+**Recommended for beginners?** [Yes/No]
+**Draft Type:** [e.g. Slow Snake Draft]
+**Draft Turn Time Limit:** [e.g. 14 hours]
+**Start Time:** [Date]
+**Time Zone of Host:** [Time zone]
+**Trade Rules:** [Your trade rules]
+
+🤸 **Team Format:**
+Gymnasts per Team: [Number]
+[e.g. 15 up / 15 count]
+
+👥 **Max Players:** [Number]
+✅ **How to Join:**
+ React with 🙂 to this message to join.
+
+💼 As a courtesy to your host and other players: Please only sign up for leagues for which you are personally available to draft for. Please limit your number of drafts in progress to 5 at a time so that other players can participate in fantasy drafting.</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <span class="step-meta">One-time &middot; per league</span>
+      <h2>Create the League Role</h2>
+      <p>You only need to do this once per league.</p>
+      <ol>
+        <li>Go to <span class="channel-tag">#bot-commands</span>.</li>
+        <li>Type: <code class="inline">/role create</code></li>
+        <li>Enter your league's name, making sure it matches the description you wrote &mdash; keep it clear and descriptive.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <span class="step-meta">Setup</span>
+      <h2>Create the League Channel</h2>
+      <ol>
+        <li>Under the <strong>Fantasy Leagues 2</strong> category, create a new text channel with your league name.</li>
+        <li><strong>Important:</strong> Make sure the toggle is set to <strong>Private</strong>.</li>
+        <li>When asked which roles can access the channel, select the role you created in Step 2.</li>
+        <li>Go to the channel you just created, add the rules, and pin them.</li>
+      </ol>
+      <div class="callout warn"><strong>Don't skip:</strong> the channel must be private, and the rules must be pinned before you move on.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <span class="step-meta">Announcement</span>
+      <h2>Set Up the Reaction Role</h2>
+      <ol>
+        <li>In <span class="channel-tag">#bot-commands</span>, type: <code class="inline">/reactionrole setup</code></li>
+        <li>Follow the prompts and link it to the league role you made in Step 2.</li>
+        <li>When asked which channel the announcement should be in: reply <span class="channel-tag">#fantasy-test</span> to test your announcement, or <span class="channel-tag">#fantasy</span> for the real thing.</li>
+        <li>Paste in the title and description you wrote in Step 1.</li>
+        <li>When asked about a color, type a hex code or type <code class="inline">none</code>.</li>
+        <li>When asked for the emoji and role, add the reaction emoji and the role you created.</li>
+        <li>Once a green checkmark appears, type <code class="inline">done</code>.</li>
+      </ol>
+
+      <div class="callout warn">
+        <strong>You may only post to #fantasy after you've received a ✅ from Christa</strong> confirming your training is complete. Until then, post to #fantasy-test. If you take too long answering the bot's prompts, you'll have to restart.
+      </div>
+
+      <div class="callout info">
+        <strong>As host, you do not react to your own post.</strong> The bot reaction is a stand-in for a league spot &mdash; 8 reactions total = 8 people in the league.
+      </div>
+
+      <p>After posting, go to the announcement channel and confirm it posted correctly. If this is a real (post-training) announcement, comment on your post tagging <code class="inline">@Fantasy</code> to ping potential players.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <span class="step-meta">For #fantasy posts only</span>
+      <h2>Remove the Announcement When Full</h2>
+      <ol>
+        <li>Once the league is full, screenshot the list of names who reacted, for record keeping.</li>
+        <li>In your league channel or #bot-commands, type <code class="inline">!dump @[League Role]</code> to get a roster of everyone assigned the role.</li>
+        <li>If anyone who reacted is missing from the dump list, add them with <code class="inline">/role add</code>.</li>
+        <li>Once the league is filled, delete the announcement from #fantasy <strong>and</strong> delete your message that pinged @Fantasy.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">6</div>
+    <div class="step-body">
+      <span class="step-meta">Draft day</span>
+      <h2>Announce Your Draft Order</h2>
+      <p>Your players will be looking forward to hearing from you quickly! We recommend randomizing names with <a href="https://www.random.org/lists/" target="_blank" rel="noopener">random.org/lists</a> or the <code class="inline">/shuffle</code> command.</p>
+      <p style="color:var(--c); font-family:'Oswald', sans-serif; text-transform:uppercase; letter-spacing:0.05em; font-size:16px;">Happy drafting! 🤸</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">i</div>
+    <div class="step-body">
+      <span class="step-meta">Reference</span>
+      <h2>Channel Usage</h2>
+      <ul>
+        <li>Keep bot commands in <span class="channel-tag">#bot-commands</span> &mdash; it's not meant for conversation.</li>
+        <li>Use <span class="channel-tag">#fantasy-host-training</span> for questions about this process, including tagging Christa to review your test post.</li>
+        <li>Send test posts to <span class="channel-tag">#fantasy-test</span> at any time from #bot-commands if you want to check the look and feel of your post after training.</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<footer>Fantasy League Host Setup &middot; keep this handy while you set up your league</footer>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = document.getElementById(btn.getAttribute('data-target'));
+      var text = target.innerText;
+      navigator.clipboard.writeText(text).then(function(){
+        var original = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('copied');
+        setTimeout(function(){
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1800);
+      }).catch(function(){
+        // Fallback for environments without clipboard API access
+        var range = document.createRange();
+        range.selectNode(target);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        document.execCommand('copy');
+        window.getSelection().removeAllRanges();
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('copied');
+        setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
